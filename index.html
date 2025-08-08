@@ -1,0 +1,64 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Options Scanner — Browser Only</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Options Scanner — Browser Only</h1>
+    <p class="muted">Runs entirely in your browser. You provide an API key for a market data provider that allows CORS (e.g., Tradier).</p>
+
+    <div class="card">
+      <h2>Data Provider</h2>
+      <div class="grid">
+        <label>
+          Provider
+          <select id="provider">
+            <option value="tradier">Tradier (recommended)</option>
+          </select>
+        </label>
+        <label>
+          API Token
+          <input type="password" id="apiToken" placeholder="Paste your API token" />
+        </label>
+        <label>
+          Environment
+          <select id="env">
+            <option value="live">Live</option>
+            <option value="sandbox">Sandbox</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted small">Nothing is sent to any server other than your chosen data provider. Your key only lives in this page while it’s open.</p>
+    </div>
+
+    <div class="card">
+      <h2>Single Ticker</h2>
+      <form id="single-form">
+        <input type="text" id="single-ticker" placeholder="AAPL" required />
+        <button type="submit">Scan</button>
+      </form>
+      <div id="single-out"></div>
+    </div>
+
+    <div class="card">
+      <h2>Batch Scan</h2>
+      <form id="batch-form">
+        <textarea id="batch-tickers" rows="6" placeholder="AAPL, MSFT, NVDA"></textarea>
+        <div class="row">
+          <input type="file" id="csv" accept=".csv,text/csv" />
+          <button type="submit">Run Batch</button>
+        </div>
+      </form>
+      <div id="batch-status"></div>
+      <div id="batch-out"></div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
